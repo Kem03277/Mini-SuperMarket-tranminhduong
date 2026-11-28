@@ -37,6 +37,11 @@
             label2 = new Label();
             label3 = new Label();
             label4 = new Label();
+            btnLoad = new Button();
+            button1 = new Button();
+            button2 = new Button();
+            button3 = new Button();
+            button4 = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
             SuspendLayout();
             // 
@@ -44,10 +49,10 @@
             // 
             dgvCategories.AccessibleName = "";
             dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategories.Location = new Point(67, 271);
+            dgvCategories.Location = new Point(66, 318);
             dgvCategories.Name = "dgvCategories";
             dgvCategories.RowHeadersWidth = 51;
-            dgvCategories.Size = new Size(427, 74);
+            dgvCategories.Size = new Size(494, 74);
             dgvCategories.TabIndex = 0;
             // 
             // txtId
@@ -55,33 +60,29 @@
             txtId.AccessibleName = "";
             txtId.Location = new Point(67, 112);
             txtId.Name = "txtId";
-            txtId.Size = new Size(212, 27);
+            txtId.Size = new Size(233, 27);
             txtId.TabIndex = 1;
-            txtId.Text = "txtId";
             // 
             // txtCategoryName
             // 
-            txtCategoryName.Location = new Point(305, 112);
+            txtCategoryName.Location = new Point(332, 112);
             txtCategoryName.Name = "txtCategoryName";
-            txtCategoryName.Size = new Size(189, 27);
+            txtCategoryName.Size = new Size(228, 27);
             txtCategoryName.TabIndex = 2;
-            txtCategoryName.Text = "txtCategoryName";
             // 
             // txtDescription
             // 
             txtDescription.Location = new Point(67, 175);
             txtDescription.Name = "txtDescription";
-            txtDescription.Size = new Size(427, 27);
+            txtDescription.Size = new Size(493, 27);
             txtDescription.TabIndex = 3;
-            txtDescription.Text = "txtDescription";
             // 
             // txtKeyword
             // 
             txtKeyword.Location = new Point(67, 238);
             txtKeyword.Name = "txtKeyword";
-            txtKeyword.Size = new Size(427, 27);
+            txtKeyword.Size = new Size(493, 27);
             txtKeyword.TabIndex = 4;
-            txtKeyword.Text = "txtKeyword";
             txtKeyword.TextChanged += txtKeyword_TextChanged;
             // 
             // label1
@@ -107,7 +108,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(304, 81);
+            label3.Location = new Point(332, 83);
             label3.Name = "label3";
             label3.Size = new Size(101, 20);
             label3.TabIndex = 7;
@@ -122,11 +123,63 @@
             label4.TabIndex = 8;
             label4.Text = "Mã danh mục";
             // 
+            // btnLoad
+            // 
+            btnLoad.Location = new Point(66, 271);
+            btnLoad.Name = "btnLoad";
+            btnLoad.Size = new Size(94, 29);
+            btnLoad.TabIndex = 9;
+            btnLoad.Tag = "";
+            btnLoad.Text = "Tải dữ liệu";
+            btnLoad.UseVisualStyleBackColor = true;
+            btnLoad.Click += button1_Click;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(166, 271);
+            button1.Name = "button1";
+            button1.Size = new Size(94, 29);
+            button1.TabIndex = 10;
+            button1.Text = "Thêm";
+            button1.UseVisualStyleBackColor = true;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(266, 271);
+            button2.Name = "button2";
+            button2.Size = new Size(94, 29);
+            button2.TabIndex = 11;
+            button2.Text = "Cập nhật";
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // button3
+            // 
+            button3.Location = new Point(366, 271);
+            button3.Name = "button3";
+            button3.Size = new Size(94, 29);
+            button3.TabIndex = 12;
+            button3.Text = "Xóa";
+            button3.UseVisualStyleBackColor = true;
+            // 
+            // button4
+            // 
+            button4.Location = new Point(466, 271);
+            button4.Name = "button4";
+            button4.Size = new Size(94, 29);
+            button4.TabIndex = 13;
+            button4.Text = "Tìm kiếm";
+            button4.UseVisualStyleBackColor = true;
+            // 
             // FormCategoryManagement
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(button4);
+            Controls.Add(button3);
+            Controls.Add(button2);
+            Controls.Add(button1);
+            Controls.Add(btnLoad);
             Controls.Add(label4);
             Controls.Add(label3);
             Controls.Add(label2);
@@ -154,5 +207,10 @@
         private Label label2;
         private Label label3;
         private Label label4;
+        private Button btnLoad;
+        private Button button1;
+        private Button button2;
+        private Button button3;
+        private Button button4;
     }
 }

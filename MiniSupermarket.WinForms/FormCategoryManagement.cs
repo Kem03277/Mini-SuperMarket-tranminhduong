@@ -161,6 +161,20 @@ namespace MiniSupermarket.WinForms
             txtCategoryName.Text = "";
             txtDescription.Text = "";
         }
+        // Sự kiện khi nội dung ô tìm kiếm thay đổi
+        private void txtKeyword_TextChanged(object sender, EventArgs e)
+        {
+        }
+
+        // Sự kiện khi nhấn vào nhãn
+        private void label1_Click(object sender, EventArgs e)
+        {
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 
     // Lớp DTO trung gian tại Client hứng dữ liệu JSON trả về từ Server
@@ -170,4 +184,5 @@ namespace MiniSupermarket.WinForms
         public string CategoryName { get; set; } = string.Empty;
         public string? Description { get; set; }
     }
+
 }
