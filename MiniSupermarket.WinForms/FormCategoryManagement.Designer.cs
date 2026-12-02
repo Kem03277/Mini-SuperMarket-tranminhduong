@@ -49,37 +49,37 @@
             // 
             dgvCategories.AccessibleName = "";
             dgvCategories.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCategories.Location = new Point(66, 318);
+            dgvCategories.Location = new Point(66, 291);
             dgvCategories.Name = "dgvCategories";
             dgvCategories.RowHeadersWidth = 51;
-            dgvCategories.Size = new Size(494, 74);
+            dgvCategories.Size = new Size(494, 147);
             dgvCategories.TabIndex = 0;
             // 
             // txtId
             // 
             txtId.AccessibleName = "";
-            txtId.Location = new Point(67, 112);
+            txtId.Location = new Point(66, 57);
             txtId.Name = "txtId";
             txtId.Size = new Size(233, 27);
             txtId.TabIndex = 1;
             // 
             // txtCategoryName
             // 
-            txtCategoryName.Location = new Point(332, 112);
+            txtCategoryName.Location = new Point(332, 57);
             txtCategoryName.Name = "txtCategoryName";
             txtCategoryName.Size = new Size(228, 27);
             txtCategoryName.TabIndex = 2;
             // 
             // txtDescription
             // 
-            txtDescription.Location = new Point(67, 175);
+            txtDescription.Location = new Point(67, 138);
             txtDescription.Name = "txtDescription";
             txtDescription.Size = new Size(493, 27);
             txtDescription.TabIndex = 3;
             // 
             // txtKeyword
             // 
-            txtKeyword.Location = new Point(67, 238);
+            txtKeyword.Location = new Point(66, 212);
             txtKeyword.Name = "txtKeyword";
             txtKeyword.Size = new Size(493, 27);
             txtKeyword.TabIndex = 4;
@@ -88,7 +88,7 @@
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(67, 215);
+            label1.Location = new Point(66, 180);
             label1.Name = "label1";
             label1.Size = new Size(70, 20);
             label1.TabIndex = 5;
@@ -99,7 +99,7 @@
             // 
             label2.AutoSize = true;
             label2.Cursor = Cursors.No;
-            label2.Location = new Point(67, 152);
+            label2.Location = new Point(67, 103);
             label2.Name = "label2";
             label2.Size = new Size(48, 20);
             label2.TabIndex = 6;
@@ -108,7 +108,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(332, 83);
+            label3.Location = new Point(332, 20);
             label3.Name = "label3";
             label3.Size = new Size(101, 20);
             label3.TabIndex = 7;
@@ -117,7 +117,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(66, 83);
+            label4.Location = new Point(66, 20);
             label4.Name = "label4";
             label4.Size = new Size(99, 20);
             label4.TabIndex = 8;
@@ -125,50 +125,54 @@
             // 
             // btnLoad
             // 
-            btnLoad.Location = new Point(66, 271);
+            btnLoad.Location = new Point(67, 256);
             btnLoad.Name = "btnLoad";
             btnLoad.Size = new Size(94, 29);
             btnLoad.TabIndex = 9;
             btnLoad.Tag = "";
             btnLoad.Text = "Tải dữ liệu";
             btnLoad.UseVisualStyleBackColor = true;
-            btnLoad.Click += button1_Click;
+            btnLoad.Click += btnLoad_Click;
             // 
             // button1
             // 
-            button1.Location = new Point(166, 271);
+            button1.Location = new Point(166, 256);
             button1.Name = "button1";
             button1.Size = new Size(94, 29);
             button1.TabIndex = 10;
             button1.Text = "Thêm";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += btnAdd_Click;
             // 
             // button2
             // 
-            button2.Location = new Point(266, 271);
+            button2.Location = new Point(266, 256);
             button2.Name = "button2";
             button2.Size = new Size(94, 29);
             button2.TabIndex = 11;
             button2.Text = "Cập nhật";
             button2.UseVisualStyleBackColor = true;
+            button2.Click += btnUpdate_Click;
             // 
             // button3
             // 
-            button3.Location = new Point(366, 271);
+            button3.Location = new Point(366, 256);
             button3.Name = "button3";
             button3.Size = new Size(94, 29);
             button3.TabIndex = 12;
             button3.Text = "Xóa";
             button3.UseVisualStyleBackColor = true;
+            button3.Click += btnDelete_Click;
             // 
             // button4
             // 
-            button4.Location = new Point(466, 271);
+            button4.Location = new Point(465, 256);
             button4.Name = "button4";
             button4.Size = new Size(94, 29);
             button4.TabIndex = 13;
             button4.Text = "Tìm kiếm";
             button4.UseVisualStyleBackColor = true;
+            button4.Click += btnSearch_Click;
             // 
             // FormCategoryManagement
             // 
@@ -191,6 +195,7 @@
             Controls.Add(dgvCategories);
             Name = "FormCategoryManagement";
             Text = "FormCategoryManagement";
+            Load += FormCategoryManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCategories).EndInit();
             ResumeLayout(false);
             PerformLayout();

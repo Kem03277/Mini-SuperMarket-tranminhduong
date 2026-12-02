@@ -54,104 +54,109 @@
             // dgvCustomers
             // 
             dgvCustomers.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvCustomers.Location = new Point(51, 326);
+            dgvCustomers.Location = new Point(51, 295);
             dgvCustomers.Name = "dgvCustomers";
             dgvCustomers.RowHeadersWidth = 51;
-            dgvCustomers.Size = new Size(512, 112);
+            dgvCustomers.Size = new Size(512, 143);
             dgvCustomers.TabIndex = 0;
+            dgvCustomers.CellClick += dgvCustomers_CellClick;
             // 
             // txtCustomerId
             // 
-            txtCustomerId.Location = new Point(57, 54);
+            txtCustomerId.Location = new Point(53, 44);
             txtCustomerId.Name = "txtCustomerId";
-            txtCustomerId.ReadOnly = true;
-            txtCustomerId.Size = new Size(125, 27);
+            txtCustomerId.Size = new Size(169, 27);
             txtCustomerId.TabIndex = 1;
             // 
             // txtPhoneNumber
             // 
             txtPhoneNumber.Location = new Point(54, 107);
             txtPhoneNumber.Name = "txtPhoneNumber";
-            txtPhoneNumber.Size = new Size(125, 27);
+            txtPhoneNumber.Size = new Size(168, 27);
             txtPhoneNumber.TabIndex = 2;
             // 
             // txtCustomerName
             // 
-            txtCustomerName.Location = new Point(278, 54);
+            txtCustomerName.Location = new Point(277, 44);
             txtCustomerName.Name = "txtCustomerName";
-            txtCustomerName.Size = new Size(125, 27);
+            txtCustomerName.Size = new Size(286, 27);
             txtCustomerName.TabIndex = 3;
             // 
             // txtAddress
             // 
             txtAddress.Location = new Point(278, 107);
             txtAddress.Name = "txtAddress";
-            txtAddress.Size = new Size(254, 27);
+            txtAddress.Size = new Size(285, 27);
             txtAddress.TabIndex = 4;
             // 
             // txtKeyword
             // 
-            txtKeyword.Location = new Point(51, 237);
+            txtKeyword.Location = new Point(54, 216);
             txtKeyword.Name = "txtKeyword";
-            txtKeyword.Size = new Size(125, 27);
+            txtKeyword.Size = new Size(512, 27);
             txtKeyword.TabIndex = 5;
             // 
             // txtRewardPoints
             // 
             txtRewardPoints.Location = new Point(57, 163);
             txtRewardPoints.Name = "txtRewardPoints";
-            txtRewardPoints.Size = new Size(125, 27);
+            txtRewardPoints.Size = new Size(165, 27);
             txtRewardPoints.TabIndex = 7;
             // 
             // button1
             // 
-            button1.Location = new Point(53, 285);
+            button1.Location = new Point(59, 260);
             button1.Name = "button1";
             button1.Size = new Size(94, 29);
             button1.TabIndex = 8;
             button1.Text = "Tải dữ liệu";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += btnLoad_Click;
             // 
             // button2
             // 
-            button2.Location = new Point(153, 285);
+            button2.Location = new Point(159, 260);
             button2.Name = "button2";
             button2.Size = new Size(94, 29);
             button2.TabIndex = 9;
             button2.Text = "Thêm";
             button2.UseVisualStyleBackColor = true;
+            button2.Click += btnAdd_Click;
             // 
             // button3
             // 
-            button3.Location = new Point(253, 285);
+            button3.Location = new Point(259, 260);
             button3.Name = "button3";
             button3.Size = new Size(94, 29);
             button3.TabIndex = 10;
             button3.Text = "Cập nhật";
             button3.UseVisualStyleBackColor = true;
+            button3.Click += btnUpdate_Click;
             // 
             // button4
             // 
-            button4.Location = new Point(353, 285);
+            button4.Location = new Point(359, 260);
             button4.Name = "button4";
             button4.Size = new Size(94, 29);
             button4.TabIndex = 11;
             button4.Text = "Xóa";
             button4.UseVisualStyleBackColor = true;
+            button4.Click += btnDelete_Click;
             // 
             // button5
             // 
-            button5.Location = new Point(453, 285);
+            button5.Location = new Point(459, 260);
             button5.Name = "button5";
             button5.Size = new Size(94, 29);
             button5.TabIndex = 12;
             button5.Text = "Tìm kiếm";
             button5.UseVisualStyleBackColor = true;
+            button5.Click += btnSearch_Click;
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(59, 24);
+            label1.Location = new Point(54, 9);
             label1.Name = "label1";
             label1.Size = new Size(109, 20);
             label1.TabIndex = 13;
@@ -160,7 +165,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(278, 21);
+            label2.Location = new Point(277, 9);
             label2.Name = "label2";
             label2.Size = new Size(111, 20);
             label2.TabIndex = 14;
@@ -169,7 +174,7 @@
             // label3
             // 
             label3.AutoSize = true;
-            label3.Location = new Point(57, 87);
+            label3.Location = new Point(51, 83);
             label3.Name = "label3";
             label3.Size = new Size(97, 20);
             label3.TabIndex = 15;
@@ -178,7 +183,7 @@
             // label4
             // 
             label4.AutoSize = true;
-            label4.Location = new Point(278, 83);
+            label4.Location = new Point(277, 83);
             label4.Name = "label4";
             label4.Size = new Size(55, 20);
             label4.TabIndex = 16;
@@ -205,7 +210,7 @@
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(56, 210);
+            label7.Location = new Point(57, 193);
             label7.Name = "label7";
             label7.Size = new Size(70, 20);
             label7.TabIndex = 19;
@@ -218,7 +223,7 @@
             cboMembershipRank.Items.AddRange(new object[] { "Chuẩn", "", "Bạc", "", "Vàng", "", "Bạch Kim" });
             cboMembershipRank.Location = new Point(277, 164);
             cboMembershipRank.Name = "cboMembershipRank";
-            cboMembershipRank.Size = new Size(151, 28);
+            cboMembershipRank.Size = new Size(286, 28);
             cboMembershipRank.TabIndex = 20;
             // 
             // FormCustomerManagement
@@ -248,6 +253,7 @@
             Controls.Add(dgvCustomers);
             Name = "FormCustomerManagement";
             Text = "FormCustomerManagement";
+            Load += FormCustomerManagement_Load;
             ((System.ComponentModel.ISupportInitialize)dgvCustomers).EndInit();
             ResumeLayout(false);
             PerformLayout();
