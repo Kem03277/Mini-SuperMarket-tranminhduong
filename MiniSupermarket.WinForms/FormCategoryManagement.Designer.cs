@@ -54,6 +54,7 @@
             dgvCategories.RowHeadersWidth = 51;
             dgvCategories.Size = new Size(494, 147);
             dgvCategories.TabIndex = 0;
+            dgvCategories.CellClick += dgvCategories_CellClick;
             // 
             // txtId
             // 
