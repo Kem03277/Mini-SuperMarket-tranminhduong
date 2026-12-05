@@ -38,7 +38,7 @@
             button1 = new Button();
             button2 = new Button();
             button3 = new Button();
-            button4 = new Button();
+            btnDelete = new Button();
             button5 = new Button();
             label1 = new Label();
             label2 = new Label();
@@ -133,15 +133,15 @@
             button3.UseVisualStyleBackColor = true;
             button3.Click += btnUpdate_Click;
             // 
-            // button4
+            // btnDelete
             // 
-            button4.Location = new Point(359, 260);
-            button4.Name = "button4";
-            button4.Size = new Size(94, 29);
-            button4.TabIndex = 11;
-            button4.Text = "Xóa";
-            button4.UseVisualStyleBackColor = true;
-            button4.Click += btnDelete_Click;
+            btnDelete.Location = new Point(359, 260);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(94, 29);
+            btnDelete.TabIndex = 11;
+            btnDelete.Text = "Xóa";
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // button5
             // 
@@ -240,7 +240,7 @@
             Controls.Add(label2);
             Controls.Add(label1);
             Controls.Add(button5);
-            Controls.Add(button4);
+            Controls.Add(btnDelete);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
@@ -271,7 +271,7 @@
         private Button button1;
         private Button button2;
         private Button button3;
-        private Button button4;
+        private Button btnDelete;
         private Button button5;
         private Label label1;
         private Label label2;
