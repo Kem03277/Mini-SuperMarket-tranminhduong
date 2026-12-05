@@ -37,9 +37,11 @@ namespace MiniSupermarket.WinForms
             object sender,
             EventArgs e)
         {
-            // Phân quyền giao diện: Chỉ Admin mới được phép thao tác nút Xóa khách hàng
+            // Chỉ Admin mới được phép cập nhật hoặc xóa khách hàng
             if (SessionManager.CurrentRole != "Admin")
             {
+                btnUpdate.Enabled = false;
+                btnUpdate.Text = "Sửa (Chỉ Admin)";
                 btnDelete.Enabled = false;
                 btnDelete.Text = "Xóa (Chỉ Admin)";
             }
@@ -172,6 +174,17 @@ namespace MiniSupermarket.WinForms
         // PUT: Cập nhật khách hàng
         private async void btnUpdate_Click(object sender, EventArgs e)
         {
+            if (SessionManager.CurrentRole != "Admin")
+            {
+                MessageBox.Show(
+                    "Bạn không có quyền cập nhật khách hàng! Chỉ Admin mới được thực hiện.",
+                    "Từ chối truy cập",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+                return;
+            }
+
             if (string.IsNullOrEmpty(txtCustomerId.Text))
             {
                 MessageBox.Show(

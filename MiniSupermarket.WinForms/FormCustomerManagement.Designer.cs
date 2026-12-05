@@ -37,7 +37,7 @@
             txtRewardPoints = new TextBox();
             button1 = new Button();
             button2 = new Button();
-            button3 = new Button();
+            btnUpdate = new Button();
             btnDelete = new Button();
             button5 = new Button();
             label1 = new Label();
@@ -123,15 +123,15 @@
             button2.UseVisualStyleBackColor = true;
             button2.Click += btnAdd_Click;
             // 
-            // button3
+            // btnUpdate
             // 
-            button3.Location = new Point(259, 260);
-            button3.Name = "button3";
-            button3.Size = new Size(94, 29);
-            button3.TabIndex = 10;
-            button3.Text = "Cập nhật";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += btnUpdate_Click;
+            btnUpdate.Location = new Point(259, 260);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(94, 29);
+            btnUpdate.TabIndex = 10;
+            btnUpdate.Text = "Cập nhật";
+            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click;
             // 
             // btnDelete
             // 
@@ -241,7 +241,7 @@
             Controls.Add(label1);
             Controls.Add(button5);
             Controls.Add(btnDelete);
-            Controls.Add(button3);
+            Controls.Add(btnUpdate);
             Controls.Add(button2);
             Controls.Add(button1);
             Controls.Add(txtRewardPoints);
@@ -270,7 +270,7 @@
         private TextBox txtRewardPoints;
         private Button button1;
         private Button button2;
-        private Button button3;
+        private Button btnUpdate;
         private Button btnDelete;
         private Button button5;
         private Label label1;

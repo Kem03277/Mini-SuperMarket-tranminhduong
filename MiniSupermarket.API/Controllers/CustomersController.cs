@@ -80,6 +80,7 @@ namespace MiniSupermarket.API.Controllers
 
         // 5. UPDATE: Cập nhật thông tin khách hàng (PUT /api/customers/{id})
         [HttpPut("{id}")]
+        [Authorize(Roles = "Admin")]
         public IActionResult Update(int id, [FromBody] Customer updateCustomer)
         {
             var customer = _customers.FirstOrDefault(c => c.CustomerId == id);

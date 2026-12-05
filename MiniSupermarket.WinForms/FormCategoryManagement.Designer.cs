@@ -39,8 +39,8 @@
             label4 = new Label();
             btnLoad = new Button();
             button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
+            btnUpdate = new Button();
+            btnDelete = new Button();
             button4 = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvCategories).BeginInit();
             SuspendLayout();
@@ -145,25 +145,25 @@
             button1.UseVisualStyleBackColor = true;
             button1.Click += btnAdd_Click;
             // 
-            // button2
+            // btnUpdate
             // 
-            button2.Location = new Point(266, 256);
-            button2.Name = "button2";
-            button2.Size = new Size(94, 29);
-            button2.TabIndex = 11;
-            button2.Text = "Cập nhật";
-            button2.UseVisualStyleBackColor = true;
-            button2.Click += btnUpdate_Click;
+            btnUpdate.Location = new Point(266, 256);
+            btnUpdate.Name = "btnUpdate";
+            btnUpdate.Size = new Size(94, 29);
+            btnUpdate.TabIndex = 11;
+            btnUpdate.Text = "Cập nhật";
+            btnUpdate.UseVisualStyleBackColor = true;
+            btnUpdate.Click += btnUpdate_Click;
             // 
-            // button3
+            // btnDelete
             // 
-            button3.Location = new Point(366, 256);
-            button3.Name = "button3";
-            button3.Size = new Size(94, 29);
-            button3.TabIndex = 12;
-            button3.Text = "Xóa";
-            button3.UseVisualStyleBackColor = true;
-            button3.Click += btnDelete_Click;
+            btnDelete.Location = new Point(366, 256);
+            btnDelete.Name = "btnDelete";
+            btnDelete.Size = new Size(94, 29);
+            btnDelete.TabIndex = 12;
+            btnDelete.Text = "Xóa";
+            btnDelete.UseVisualStyleBackColor = true;
+            btnDelete.Click += btnDelete_Click;
             // 
             // button4
             // 
@@ -181,8 +181,8 @@
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
             Controls.Add(button4);
-            Controls.Add(button3);
-            Controls.Add(button2);
+            Controls.Add(btnDelete);
+            Controls.Add(btnUpdate);
             Controls.Add(button1);
             Controls.Add(btnLoad);
             Controls.Add(label4);
@@ -215,8 +215,8 @@
         private Label label4;
         private Button btnLoad;
         private Button button1;
-        private Button button2;
-        private Button button3;
+        private Button btnUpdate;
+        private Button btnDelete;
         private Button button4;
     }
 }
