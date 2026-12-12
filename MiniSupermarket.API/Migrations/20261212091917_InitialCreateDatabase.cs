@@ -195,21 +195,21 @@ namespace MiniSupermarket.API.Migrations
                 columns: new[] { "CustomerId", "Address", "CustomerName", "MembershipRank", "PhoneNumber", "RewardPoints" },
                 values: new object[,]
                 {
-                    { 1, "Phường Bến Thành, TP.HCM", "Nguyễn Văn An", "Chuẩn", "0901000001", 10 },
-                    { 2, "Phường Xuân Hòa, TP.HCM", "Trần Thị Bình", "Bạc", "0901000002", 25 },
-                    { 3, "Phường An Đông, TP.HCM", "Lê Minh Cường", "Chuẩn", "0901000003", 15 },
-                    { 4, "Phường Tân Hưng, TP.HCM", "Phạm Thị Dung", "Bạc", "0901000004", 40 },
-                    { 5, "Phường Vườn Lài, TP.HCM", "Hoàng Văn Đức", "Vàng", "0901000005", 55 },
-                    { 6, "Phường Bình Thới, TP.HCM", "Võ Thị Hà", "Chuẩn", "0901000006", 12 },
-                    { 7, "Phường Bảy Hiền, TP.HCM", "Đặng Quốc Khánh", "Vàng", "0901000007", 70 },
-                    { 8, "Phường Gia Định, TP.HCM", "Bùi Thị Lan", "Bạc", "0901000008", 30 },
-                    { 9, "Phường Gò Vấp, TP.HCM", "Ngô Văn Minh", "Chuẩn", "0901000009", 8 },
-                    { 10, "Phường Cầu Kiệu, TP.HCM", "Dương Thị Nga", "Vàng", "0901000010", 90 },
-                    { 11, "Phường Thới An, TP.HCM", "Lý Quốc Phong", "Chuẩn", "0901000011", 18 },
-                    { 12, "Phường Thủ Đức, TP.HCM", "Mai Thị Quỳnh", "Bạc", "0901000012", 45 },
-                    { 13, "Phường An Lạc, TP.HCM", "Trương Văn Sơn", "Vàng", "0901000013", 110 },
-                    { 14, "Phường Tân Phú, TP.HCM", "Phan Thị Thảo", "Chuẩn", "0901000014", 20 },
-                    { 15, "Phường Phú Định, TP.HCM", "Vũ Minh Tuấn", "Bạc", "0901000015", 35 }
+                    { 1, "12 Lê Lợi, Phường Bến Thành, TP.HCM", "Nguyễn Văn An", "Chuẩn", "0901000001", 10 },
+                    { 2, "25 Nguyễn Thị Minh Khai, Phường Xuân Hòa, TP.HCM", "Trần Thị Bình", "Bạc", "0901000002", 25 },
+                    { 3, "38 Hùng Vương, Phường An Đông, TP.HCM", "Lê Minh Cường", "Chuẩn", "0901000003", 15 },
+                    { 4, "45 Nguyễn Hữu Thọ, Phường Tân Hưng, TP.HCM", "Phạm Thị Dung", "Bạc", "0901000004", 40 },
+                    { 5, "56 Lũy Bán Bích, Phường Vườn Lài, TP.HCM", "Hoàng Văn Đức", "Vàng", "0901000005", 55 },
+                    { 6, "78 Lạc Long Quân, Phường Bình Thới, TP.HCM", "Võ Thị Hà", "Chuẩn", "0901000006", 12 },
+                    { 7, "89 Cách Mạng Tháng Tám, Phường Bảy Hiền, TP.HCM", "Đặng Quốc Khánh", "Vàng", "0901000007", 70 },
+                    { 8, "102 Phan Đăng Lưu, Phường Gia Định, TP.HCM", "Bùi Thị Lan", "Bạc", "0901000008", 30 },
+                    { 9, "115 Quang Trung, Phường Gò Vấp, TP.HCM", "Ngô Văn Minh", "Chuẩn", "0901000009", 8 },
+                    { 10, "126 Phan Xích Long, Phường Cầu Kiệu, TP.HCM", "Dương Thị Nga", "Vàng", "0901000010", 90 },
+                    { 11, "138 Lê Văn Khương, Phường Thới An, TP.HCM", "Lý Quốc Phong", "Chuẩn", "0901000011", 18 },
+                    { 12, "145 Võ Văn Ngân, Phường Thủ Đức, TP.HCM", "Mai Thị Quỳnh", "Bạc", "0901000012", 45 },
+                    { 13, "157 Kinh Dương Vương, Phường An Lạc, TP.HCM", "Trương Văn Sơn", "Vàng", "0901000013", 110 },
+                    { 14, "168 Tân Kỳ Tân Quý, Phường Tân Phú, TP.HCM", "Phan Thị Thảo", "Chuẩn", "0901000014", 20 },
+                    { 15, "179 Bình Đông, Phường Phú Định, TP.HCM", "Vũ Minh Tuấn", "Bạc", "0901000015", 35 }
                 });
 
             migrationBuilder.InsertData(
