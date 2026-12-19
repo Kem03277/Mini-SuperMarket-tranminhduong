@@ -1,4 +1,4 @@
-﻿
+
 using System.Net.Http.Json;
 using System.Text.Json;
 
@@ -16,6 +16,10 @@ namespace MiniSupermarket.WinForms
         {
             InitializeComponent();
             btnLogin.Click += btnLogin_Click;
+            chkShowPassword.CheckedChanged += (s, e) =>
+            {
+                txtPass.UseSystemPasswordChar = !chkShowPassword.Checked;
+            };
         }
 
         // Sự kiện khi người dùng bấm nút Đăng nhập
@@ -44,14 +48,15 @@ namespace MiniSupermarket.WinForms
                     var jsonString = await response.Content.ReadAsStringAsync();
                     using var doc = JsonDocument.Parse(jsonString);
 
-                    // Trích xuất Token và Role lưu vào lớp tĩnh SessionManager dùng chung toàn ứng dụng
+                    // Trích xuất Token, Username và Role lưu vào lớp tĩnh SessionManager dùng chung toàn ứng dụng
                     SessionManager.JwtToken = doc.RootElement.GetProperty("token").GetString() ?? string.Empty;
                     SessionManager.CurrentRole = doc.RootElement.GetProperty("role").GetString() ?? string.Empty;
+                    SessionManager.CurrentUsername = username;
 
                     MessageBox.Show($"Đăng nhập thành công với quyền: {SessionManager.CurrentRole}", "Thông báo", MessageBoxButtons.OK, MessageBoxIcon.Information);
 
-                    // Vào form đều hướng để chọn 
-                    Form1 mainForm = new Form1();
+                    // Mở khung Shell chính
+                    FormMainShell mainForm = new FormMainShell();
 
                     this.Hide();
                     mainForm.ShowDialog();

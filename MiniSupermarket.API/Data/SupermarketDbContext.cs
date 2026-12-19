@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using Microsoft.EntityFrameworkCore;
 using MiniSupermarket.API.Models;
 
@@ -66,11 +66,11 @@ namespace MiniSupermarket.API.Data
 
             modelBuilder.Entity<User>().HasData(
                 // 2 ADMIN
-                new User { UserId = 1, Username = "Minh Duong", PasswordHash = "123456", FullName = "Tran Minh Duong", Role = "admin", IsActive = true },
+                new User { UserId = 1, Username = "admin01", PasswordHash = "123456", FullName = "Tran Minh Duong", Role = "Admin", IsActive = true },
                 new User { UserId = 2, Username = "Dino01", PasswordHash = "123456", FullName = "Dino Tran", Role = "admin", IsActive = true },
 
                 // 8 CASHIER
-                new User { UserId = 3, Username = "cashier01", PasswordHash = "cashier@123", FullName = "Nguyễn Thị Lan", Role = "cashier", IsActive = true },
+                new User { UserId = 3, Username = "cashier01", PasswordHash = "123456", FullName = "Nguyễn Thị Lan", Role = "Cashier", IsActive = true },
                 new User { UserId = 4, Username = "cashier02", PasswordHash = "cashier@123", FullName = "Trần Thị Hoa", Role = "cashier", IsActive = true },
                 new User { UserId = 5, Username = "cashier03", PasswordHash = "cashier@123", FullName = "Lê Văn Nam", Role = "cashier", IsActive = true },
                 new User { UserId = 6, Username = "cashier04", PasswordHash = "cashier@123", FullName = "Phạm Thị Hương", Role = "cashier", IsActive = true },
@@ -80,7 +80,7 @@ namespace MiniSupermarket.API.Data
                 new User { UserId = 10, Username = "cashier08", PasswordHash = "cashier@123", FullName = "Bùi Quốc Bảo", Role = "cashier", IsActive = true },
 
                 // 5 WAREHOUSE
-                new User { UserId = 11, Username = "warehouse01", PasswordHash = "warehouse@123", FullName = "Nguyễn Văn Thành", Role = "Warehouse", IsActive = true },
+                new User { UserId = 11, Username = "ware01", PasswordHash = "123456", FullName = "Nguyễn Văn Thành", Role = "Warehouse", IsActive = true },
                 new User { UserId = 12, Username = "warehouse02", PasswordHash = "warehouse@123", FullName = "Trần Quốc Việt", Role = "Warehouse", IsActive = true },
                 new User { UserId = 13, Username = "warehouse03", PasswordHash = "warehouse@123", FullName = "Lê Minh Khang", Role = "Warehouse", IsActive = true },
                 new User { UserId = 14, Username = "warehouse04", PasswordHash = "warehouse@123", FullName = "Phạm Văn Long", Role = "Warehouse", IsActive = true },

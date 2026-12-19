@@ -12,8 +12,8 @@ using MiniSupermarket.API.Data;
 namespace MiniSupermarket.API.Migrations
 {
     [DbContext(typeof(SupermarketDbContext))]
-    [Migration("20261212091917_InitialCreateDatabase")]
-    partial class InitialCreateDatabase
+    [Migration("20261218135842_AddCustomersTable")]
+    partial class AddCustomersTable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -959,8 +959,8 @@ namespace MiniSupermarket.API.Migrations
                             FullName = "Tran Minh Duong",
                             IsActive = true,
                             PasswordHash = "123456",
-                            Role = "admin",
-                            Username = "Minh Duong"
+                            Role = "Admin",
+                            Username = "admin01"
                         },
                         new
                         {
@@ -976,8 +976,8 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 3,
                             FullName = "Nguyễn Thị Lan",
                             IsActive = true,
-                            PasswordHash = "cashier@123",
-                            Role = "cashier",
+                            PasswordHash = "123456",
+                            Role = "Cashier",
                             Username = "cashier01"
                         },
                         new
@@ -1048,9 +1048,9 @@ namespace MiniSupermarket.API.Migrations
                             UserId = 11,
                             FullName = "Nguyễn Văn Thành",
                             IsActive = true,
-                            PasswordHash = "warehouse@123",
+                            PasswordHash = "123456",
                             Role = "Warehouse",
-                            Username = "warehouse01"
+                            Username = "ware01"
                         },
                         new
                         {

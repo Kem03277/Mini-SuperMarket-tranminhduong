@@ -1,4 +1,4 @@
-﻿using System.Net.Http.Headers;
+using System.Net.Http.Headers;
 using System.Net.Http.Json;
 using System.Text.Json;
 
@@ -9,8 +9,11 @@ namespace MiniSupermarket.WinForms
         // Lưu trữ JWT Token nhận từ Server
         public static string JwtToken { get; set; } = string.Empty;
 
-        // Lưu trữ vai trò người dùng (Admin / Cashier) để phân quyền giao diện
+        // Lưu trữ vai trò người dùng (Admin / Cashier / Warehouse) để phân quyền giao diện
         public static string CurrentRole { get; set; } = string.Empty;
+
+        // Lưu trữ tên đăng nhập người dùng hiện tại
+        public static string CurrentUsername { get; set; } = string.Empty;
     }
 
     public static class ApiClientService
@@ -19,6 +22,24 @@ namespace MiniSupermarket.WinForms
         {
             BaseAddress = new Uri("https://localhost:7123/api/")  // nhớ chỉnh port phù hợp
         };
+
+        // HttpClient dùng chung, tự động gắn Bearer Token nếu đã đăng nhập
+        public static HttpClient Client
+        {
+            get
+            {
+                if (!string.IsNullOrEmpty(SessionManager.JwtToken))
+                {
+                    _client.DefaultRequestHeaders.Authorization =
+                        new AuthenticationHeaderValue("Bearer", SessionManager.JwtToken);
+                }
+                else
+                {
+                    _client.DefaultRequestHeaders.Authorization = null;
+                }
+                return _client;
+            }
+        }
 
         // Hàm gọi API đăng nhập lấy Token
         public static async Task<bool> LoginAsync(string username, string password)

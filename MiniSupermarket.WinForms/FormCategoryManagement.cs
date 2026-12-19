@@ -38,10 +38,8 @@ namespace MiniSupermarket.WinForms
         {
             if (SessionManager.CurrentRole != "Admin")
             {
-                btnUpdate.Enabled = false;
-                btnUpdate.Text = "Sửa (Chỉ Admin)";
-                btnDelete.Enabled = false;
-                btnDelete.Text = "Xóa (Chỉ Admin)";
+                btnUpdate.Visible = false;
+                btnDelete.Visible = false;
             }
 
             await LoadDataAsync();

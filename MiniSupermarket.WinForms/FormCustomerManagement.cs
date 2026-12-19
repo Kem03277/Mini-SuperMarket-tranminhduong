@@ -1,4 +1,4 @@
-﻿
+
 using System.Net.Http.Json;
 using System.Net.Http.Headers;
 using System.Windows.Forms;
@@ -37,13 +37,17 @@ namespace MiniSupermarket.WinForms
             object sender,
             EventArgs e)
         {
-            // Chỉ Admin mới được phép cập nhật hoặc xóa khách hàng
+            // Chỉ Admin mới được phép xóa khách hàng; Admin và Cashier được phép cập nhật
+            if (SessionManager.CurrentRole != "Admin" && SessionManager.CurrentRole != "Cashier")
+            {
+                btnUpdate.Visible = false;
+            }
+
             if (SessionManager.CurrentRole != "Admin")
             {
-                btnUpdate.Enabled = false;
-                btnUpdate.Text = "Sửa (Chỉ Admin)";
-                btnDelete.Enabled = false;
-                btnDelete.Text = "Xóa (Chỉ Admin)";
+                btnDelete.Visible = false;
+                txtRewardPoints.Enabled = false;
+                cboMembershipRank.Enabled = false;
             }
 
             // Hiển thị thông tin vai trò đang đăng nhập trên tiêu đề Form
@@ -174,10 +178,10 @@ namespace MiniSupermarket.WinForms
         // PUT: Cập nhật khách hàng
         private async void btnUpdate_Click(object sender, EventArgs e)
         {
-            if (SessionManager.CurrentRole != "Admin")
+            if (SessionManager.CurrentRole != "Admin" && SessionManager.CurrentRole != "Cashier")
             {
                 MessageBox.Show(
-                    "Bạn không có quyền cập nhật khách hàng! Chỉ Admin mới được thực hiện.",
+                    "Bạn không có quyền cập nhật khách hàng!",
                     "Từ chối truy cập",
                     MessageBoxButtons.OK,
                     MessageBoxIcon.Warning

@@ -9,7 +9,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace MiniSupermarket.API.Migrations
 {
     /// <inheritdoc />
-    public partial class InitialCreateDatabase : Migration
+    public partial class AddCustomersTable : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -217,9 +217,9 @@ namespace MiniSupermarket.API.Migrations
                 columns: new[] { "UserId", "FullName", "IsActive", "PasswordHash", "Role", "Username" },
                 values: new object[,]
                 {
-                    { 1, "Tran Minh Duong", true, "123456", "admin", "Minh Duong" },
+                    { 1, "Tran Minh Duong", true, "123456", "Admin", "admin01" },
                     { 2, "Dino Tran", true, "123456", "admin", "Dino01" },
-                    { 3, "Nguyễn Thị Lan", true, "cashier@123", "cashier", "cashier01" },
+                    { 3, "Nguyễn Thị Lan", true, "123456", "Cashier", "cashier01" },
                     { 4, "Trần Thị Hoa", true, "cashier@123", "cashier", "cashier02" },
                     { 5, "Lê Văn Nam", true, "cashier@123", "cashier", "cashier03" },
                     { 6, "Phạm Thị Hương", true, "cashier@123", "cashier", "cashier04" },
@@ -227,7 +227,7 @@ namespace MiniSupermarket.API.Migrations
                     { 8, "Võ Minh Đức", true, "cashier@123", "cashier", "cashier06" },
                     { 9, "Đặng Thị Ngọc", true, "cashier@123", "cashier", "cashier07" },
                     { 10, "Bùi Quốc Bảo", true, "cashier@123", "cashier", "cashier08" },
-                    { 11, "Nguyễn Văn Thành", true, "warehouse@123", "Warehouse", "warehouse01" },
+                    { 11, "Nguyễn Văn Thành", true, "123456", "Warehouse", "ware01" },
                     { 12, "Trần Quốc Việt", true, "warehouse@123", "Warehouse", "warehouse02" },
                     { 13, "Lê Minh Khang", true, "warehouse@123", "Warehouse", "warehouse03" },
                     { 14, "Phạm Văn Long", true, "warehouse@123", "Warehouse", "warehouse04" },
