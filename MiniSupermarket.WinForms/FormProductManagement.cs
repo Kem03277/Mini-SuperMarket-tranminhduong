@@ -14,8 +14,16 @@ namespace MiniSupermarket.WinForms
 
         private async void FormProductManagement_Load(object sender, EventArgs e)
         {
-            if (SessionManager.CurrentRole != "Admin")
+            if (SessionManager.CurrentRole != "Admin" && SessionManager.CurrentRole != "Warehouse")
             {
+                // Cashier chỉ được xem và tìm kiếm sản phẩm
+                btnAdd.Visible = false;
+                btnUpdate.Visible = false;
+                btnDelete.Visible = false;
+            }
+            else if (SessionManager.CurrentRole != "Admin")
+            {
+                // Warehouse được thêm/sửa nhưng không được xóa
                 btnDelete.Visible = false;
             }
 

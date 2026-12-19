@@ -80,16 +80,18 @@ namespace MiniSupermarket.WinForms
                     btnCategory.Visible = true;
                     btnProduct.Visible = true;
                     btnCustomer.Visible = true;
+                    btnOrders.Visible = true;
                     btnReports.Visible = true;
                     btnUserManage.Visible = true;
                     break;
 
                 case "CASHIER":
-                    // Thu ngân: Chỉ truy cập màn hình Bán hàng (POS) và Khách hàng
+                    // Thu ngân: Bán hàng (POS), Khách hàng, Xem sản phẩm & Xem đơn hàng
                     btnPOS.Visible = true;
                     btnCustomer.Visible = true;
+                    btnProduct.Visible = true;
+                    btnOrders.Visible = true;
                     btnCategory.Visible = false;
-                    btnProduct.Visible = false;
                     btnReports.Visible = false;
                     btnUserManage.Visible = false;
                     break;
@@ -98,6 +100,7 @@ namespace MiniSupermarket.WinForms
                     // Thủ kho: Chỉ quản lý Danh mục nhóm hàng và Sản phẩm tồn kho
                     btnPOS.Visible = false;
                     btnCustomer.Visible = false;
+                    btnOrders.Visible = false;
                     btnReports.Visible = false;
                     btnUserManage.Visible = false;
                     btnCategory.Visible = true;
@@ -153,6 +156,12 @@ namespace MiniSupermarket.WinForms
         private void btnCustomer_Click(object sender, EventArgs e)
         {
             OpenChildForm(new FormCustomerManagement(), "QUẢN LÝ KHÁCH HÀNG & TÍCH ĐIỂM", btnCustomer);
+        }
+
+        // 5. Xem Đơn hàng (Admin & Cashier)
+        private void btnOrders_Click(object sender, EventArgs e)
+        {
+            OpenChildForm(new FormOrderHistory(), "LỊCH SỬ ĐƠN HÀNG & HÓA ĐƠN", btnOrders);
         }
 
         // 5. Báo cáo Doanh thu (Chỉ Admin)

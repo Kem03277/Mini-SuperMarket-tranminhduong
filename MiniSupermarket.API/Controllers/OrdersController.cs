@@ -18,6 +18,49 @@ namespace MiniSupermarket.API.Controllers
             _context = context;
         }
 
+        // GET: api/orders
+        [HttpGet]
+        public async Task<IActionResult> GetAll()
+        {
+            var orders = await _context.Orders
+                .AsNoTracking()
+                .OrderByDescending(o => o.CreatedDate)
+                .Select(o => new
+                {
+                    o.OrderId,
+                    o.OrderCode,
+                    o.CreatedDate,
+                    o.CashierUsername,
+                    CustomerName = o.Customer != null ? o.Customer.CustomerName : "Khách lẻ",
+                    o.TotalItems,
+                    o.FinalAmount,
+                    o.RewardPoints
+                })
+                .ToListAsync();
+
+            return Ok(orders);
+        }
+
+        // GET: api/orders/{id}/details
+        [HttpGet("{id}/details")]
+        public async Task<IActionResult> GetOrderDetails(int id)
+        {
+            var details = await _context.OrderDetails
+                .AsNoTracking()
+                .Where(d => d.OrderId == id)
+                .Select(d => new
+                {
+                    d.ProductId,
+                    ProductName = d.Product != null ? d.Product.ProductName : "",
+                    d.Quantity,
+                    d.UnitPrice,
+                    d.LineTotal
+                })
+                .ToListAsync();
+
+            return Ok(details);
+        }
+
         // POST: api/orders/checkout
         [HttpPost("checkout")]
         public async Task<IActionResult> Checkout([FromBody] CheckoutRequestDto request)

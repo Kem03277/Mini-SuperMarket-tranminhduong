@@ -33,6 +33,7 @@ namespace MiniSupermarket.WinForms
             this.btnLogout = new System.Windows.Forms.Button();
             this.btnUserManage = new System.Windows.Forms.Button();
             this.btnReports = new System.Windows.Forms.Button();
+            this.btnOrders = new System.Windows.Forms.Button();
             this.btnCustomer = new System.Windows.Forms.Button();
             this.btnProduct = new System.Windows.Forms.Button();
             this.btnCategory = new System.Windows.Forms.Button();
@@ -53,6 +54,7 @@ namespace MiniSupermarket.WinForms
             this.panelSidebar.Controls.Add(this.panelUserFooter);
             this.panelSidebar.Controls.Add(this.btnUserManage);
             this.panelSidebar.Controls.Add(this.btnReports);
+            this.panelSidebar.Controls.Add(this.btnOrders);
             this.panelSidebar.Controls.Add(this.btnCustomer);
             this.panelSidebar.Controls.Add(this.btnProduct);
             this.panelSidebar.Controls.Add(this.btnCategory);
@@ -123,6 +125,23 @@ namespace MiniSupermarket.WinForms
             this.btnReports.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.btnReports.UseVisualStyleBackColor = true;
             this.btnReports.Click += new System.EventHandler(this.btnReports_Click);
+            // 
+            // btnOrders
+            // 
+            this.btnOrders.Dock = System.Windows.Forms.DockStyle.Top;
+            this.btnOrders.FlatAppearance.BorderSize = 0;
+            this.btnOrders.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOrders.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point);
+            this.btnOrders.ForeColor = System.Drawing.Color.White;
+            this.btnOrders.Location = new System.Drawing.Point(0, 250);
+            this.btnOrders.Name = "btnOrders";
+            this.btnOrders.Padding = new System.Windows.Forms.Padding(16, 0, 0, 0);
+            this.btnOrders.Size = new System.Drawing.Size(230, 45);
+            this.btnOrders.TabIndex = 5;
+            this.btnOrders.Text = "🧾 Xem Đơn hàng";
+            this.btnOrders.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
+            this.btnOrders.UseVisualStyleBackColor = true;
+            this.btnOrders.Click += new System.EventHandler(this.btnOrders_Click);
             // 
             // btnCustomer
             // 
@@ -274,6 +293,7 @@ namespace MiniSupermarket.WinForms
         private System.Windows.Forms.Button btnCategory;
         private System.Windows.Forms.Button btnProduct;
         private System.Windows.Forms.Button btnCustomer;
+        private System.Windows.Forms.Button btnOrders;
         private System.Windows.Forms.Button btnReports;
         private System.Windows.Forms.Button btnUserManage;
         private System.Windows.Forms.Panel panelUserFooter;
