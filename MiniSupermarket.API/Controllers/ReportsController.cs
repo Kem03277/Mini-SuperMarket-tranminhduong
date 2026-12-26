@@ -1,54 +1,84 @@
-using Microsoft.AspNetCore.Authorization;
+/*
+ * Ho ten sinh vien: Tran Minh Duong
+ * Ma sinh vien: 2124110223
+ * Ngay tao: 26/12/2026
+ * Mo ta: Controller ADO.NET thuc thi Stored Procedure xuat bao cao ca ban (MySQL)
+ */
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using MiniSupermarket.API.Data;
+using MiniSupermarket.API.Models;
+using MySqlConnector;
+using System.Data;
 
 namespace MiniSupermarket.API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize(Roles = "Admin")]
     public class ReportsController : ControllerBase
     {
-        private readonly SupermarketDbContext _context;
+        private readonly IConfiguration _configuration;
 
-        public ReportsController(SupermarketDbContext context)
+        // Dependency Injection lay chuoi ket noi tu appsettings.json
+        public ReportsController(IConfiguration configuration)
         {
-            _context = context;
+            _configuration = configuration;
         }
 
-        // GET: api/reports/daily?date=2026-12-19
-        [HttpGet("daily")]
-        public async Task<IActionResult> GetDailyReport([FromQuery] DateTime? date)
+        // =========================================================================
+        // GET: api/Reports/revenue-by-cashier
+        // Chuc nang: Goi Stored Procedure sp_GetRevenueByCashier qua MySqlDataReader
+        // =========================================================================
+        [HttpGet("revenue-by-cashier")]
+        public IActionResult GetRevenueByCashier()
         {
-            DateTime targetDate = (date ?? DateTime.Today).Date;
-            DateTime nextDate = targetDate.AddDays(1);
+            var reportList = new List<CashierRevenueDto>();
+            string connectionString = _configuration.GetConnectionString("DefaultConnection")!;
 
-            var ordersQuery = _context.Orders
-                .AsNoTracking()
-                .Where(o => o.CreatedDate >= targetDate && o.CreatedDate < nextDate);
-
-            int totalOrders = await ordersQuery.CountAsync();
-            decimal totalRevenue = await ordersQuery.SumAsync(o => (decimal?)o.FinalAmount) ?? 0;
-
-            var bestSeller = await _context.OrderDetails
-                .AsNoTracking()
-                .Where(d => d.Order != null && d.Order.CreatedDate >= targetDate && d.Order.CreatedDate < nextDate)
-                .GroupBy(d => d.Product != null ? d.Product.ProductName : "Không xác định")
-                .Select(g => new
+            using (MySqlConnection connection = new MySqlConnection(connectionString))
+            {
+                using (MySqlCommand command = new MySqlCommand("sp_GetRevenueByCashier", connection))
                 {
-                    ProductName = g.Key,
-                    TotalQty = g.Sum(x => x.Quantity)
-                })
-                .OrderByDescending(x => x.TotalQty)
-                .Select(x => x.ProductName)
-                .FirstOrDefaultAsync();
+                    command.CommandType = CommandType.StoredProcedure;
+
+                    try
+                    {
+                        connection.Open();
+
+                        using (MySqlDataReader reader = command.ExecuteReader())
+                        {
+                            while (reader.Read())
+                            {
+                                var item = new CashierRevenueDto
+                                {
+                                    CashierUsername = reader["CashierUsername"].ToString() ?? string.Empty,
+                                    TotalOrders = Convert.ToInt32(reader["TotalOrders"]),
+                                    TotalRevenue = Convert.ToDecimal(reader["TotalRevenue"]),
+                                    TotalPointsAwarded = reader["TotalPointsAwarded"] != DBNull.Value
+                                        ? Convert.ToInt32(reader["TotalPointsAwarded"])
+                                        : 0
+                                };
+
+                                reportList.Add(item);
+                            }
+                        }
+                    }
+                    catch (MySqlException ex)
+                    {
+                        return StatusCode(500, new
+                        {
+                            success = false,
+                            message = "Lỗi thực thi Stored Procedure trên MySQL: " + ex.Message
+                        });
+                    }
+                }
+            }
 
             return Ok(new
             {
-                TotalOrders = totalOrders,
-                TotalRevenue = totalRevenue,
-                BestSeller = bestSeller ?? "Chưa có dữ liệu"
+                success = true,
+                generatedAt = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"),
+                totalCashiers = reportList.Count,
+                grandTotalRevenue = reportList.Sum(x => x.TotalRevenue),
+                data = reportList
             });
         }
     }
